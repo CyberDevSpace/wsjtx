@@ -14,8 +14,8 @@ wrong without it.
 
 | | What it is | Where |
 |---|---|---|
-| **This repo** | Fork of WSJT-X at `v3.0.2` | `uaro-radio/wsjtx` |
-| **WSJT-Z fork** | The same two features ported to WSJT-Z | `uaro-radio/wsjt-z` |
+| **This repo** | Fork of WSJT-X at `v3.0.2` | `CyberDevSpace/wsjtx` |
+| **WSJT-Z fork** | The same two features ported to WSJT-Z | `CyberDevSpace/wsjt-z` |
 | **The platform** | The award site the two talk to | `PetroOstapuk/UaHamAward` (local: `~/Documents/Projects/UaHamAward`) |
 
 The two forks are **siblings, not a chain**: a change made here is ported to
@@ -104,7 +104,7 @@ released. Nothing decides when to release except the release commit.
 To release without waiting for CI, or to re-run one by hand:
 
 ```sh
-gh workflow run release.yml --repo uaro-radio/wsjtx --ref master
+gh workflow run release.yml --repo CyberDevSpace/wsjtx --ref master
 ```
 
 - **Do not tag by hand.** The tag is what a green build earns, not what starts
@@ -270,7 +270,7 @@ already has one, but they burn half an hour of CI each and leave cancelled runs
 in the history. Before force-pushing tags:
 
 ```sh
-gh workflow disable Release --repo uaro-radio/wsjtx   # and enable it again afterwards
+gh workflow disable Release --repo CyberDevSpace/wsjtx   # and enable it again afterwards
 ```
 
 **cty.dat entity ids are line numbers.** They are handed out in parse order and
@@ -333,7 +333,7 @@ guess.
   the work lands, the name does not. Check with:
 
   ```sh
-  gh api repos/uaro-radio/wsjtx/commits/HEAD --jq '.author.login // "NOT LINKED"'
+  gh api repos/CyberDevSpace/wsjtx/commits/HEAD --jq '.author.login // "NOT LINKED"'
   ```
 
   If that prints `NOT LINKED`, the address in `git config user.email` is

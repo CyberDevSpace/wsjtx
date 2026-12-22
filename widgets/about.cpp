@@ -41,8 +41,8 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     "It adds a DXCC country filter for the decode windows and a<br />"
     "direct connection to uahamaward.com for logged contacts.<br />"
     "Report problems with those to the fork, not to the WSJT-X team:<br />"
-    "<a href=\"https://github.com/uaro-radio/wsjtx\">"
-    "https://github.com/uaro-radio/wsjtx</a><br /><br />"
+    "<a href=\"https://github.com/CyberDevSpace/wsjtx\">"
+    "https://github.com/CyberDevSpace/wsjtx</a><br /><br />"
 
     "<a href=" TO_STRING__ (PROJECT_HOMEPAGE) ">"
     "<img src=\":/icon_128x128.png\" /></a>"
