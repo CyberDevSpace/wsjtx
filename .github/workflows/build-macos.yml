@@ -78,8 +78,20 @@ jobs:
       - name: Set Homebrew prefix
         run: echo "HOMEBREW_PREFIX=$(brew --prefix)" >> "$GITHUB_ENV"
 
+      # Homebrew has no bottles for Intel Macs any more and builds from source:
+      # an outdated CMake and the dependencies of asciidoctor took over 6 hours,
+      # the limit of a job. Keep what the runner image has, and take asciidoctor
+      # as a Ruby gem, as on Windows.
       - name: Install dependencies
-        run: brew install cmake autoconf automake libtool asciidoctor
+        env:
+          HOMEBREW_NO_INSTALL_UPGRADE: "1"
+          HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: "1"
+        timeout-minutes: 30
+        run: |
+          brew install cmake autoconf automake libtool
+          gem install asciidoctor --no-document
+          cmake --version
+          asciidoctor --version
 
       - name: Compute Qt cache key
         id: qt-key
